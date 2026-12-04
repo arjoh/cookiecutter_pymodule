@@ -1,9 +1,9 @@
-{% if cookiecutter.use_argparse == 'y' -%}
+{% if cookiecutter.use_argparse | lower == 'y' -%}
 import argparse
 
 parser = argparse.ArgumentParser(
     prog="{{cookiecutter.project_slug}}",
-    description="{{cookiecutter.description}}",
+    description={{ cookiecutter.description | pprint }},
 )
 
 parser.add_argument("filename")  # positional argument
