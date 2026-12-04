@@ -1,12 +1,6 @@
 {
-    "python.testing.pytestEnabled": true,
-    "python.testing.cwd": "./tests",
-    "python.testing.pytestArgs": [
-        "-c",
-        "pytest.vscode.ini"
-    ],
-    "black-formatter.args": [
-        "--line-length",
-        "79"
-    ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.cwd": "${workspaceFolder}",
+  "python.testing.pytestArgs": ["tests"]
 }
