@@ -23,6 +23,23 @@ poetry run pre-commit run --all-files
 
 Commit the generated `poetry.lock` with `pyproject.toml`. Once you have tests in
 `tests/`, run them with `poetry run pytest`.
+
+### Optional: direnv
+
+Install [direnv](https://direnv.net/) and enable its hook for your shell
+([shell setup](https://direnv.net/docs/hook.html)). After creating the Poetry
+environment above, review the generated `.envrc` and run:
+
+```sh
+direnv allow
+```
+
+When you enter the project directory, direnv loads `.env` if present and
+activates the existing Poetry virtual environment. When you leave, direnv
+restores your previous environment. Create your own `.env` with `KEY=value`
+entries as needed; it is ignored by Git. Keep `.envrc` in version control,
+without secrets. If you recreate the Poetry environment, run `direnv reload`.
+Without direnv, continue to use `poetry run` as usual.
 {% if cookiecutter.use_argparse | lower == 'y' %}
 ## Run locally
 
